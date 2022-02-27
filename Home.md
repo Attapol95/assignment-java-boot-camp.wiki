@@ -1,9 +1,33 @@
 # flow การทำงาน
 1. ค้นหาสินค้า converce retunr สินค้า converce กลับมา api path -> /product?productName=Converse
-1. กดที่ product box ไปหน้าแสดง product detail api paht -> /product/3
+1. กดที่ product box ไปหน้าแสดง product detail api path -> /product/3
 1. กดเพิ่ม product ลงตะกร้าสินค้าหน้าบ้านเก็บ product data ใน localstorage
 1. กด ตะกร้าสินค้าดึง product data จาก localstorage มาแสดง
-1. กดชำระสินค้าแสดงหน้า shipping ใส่ข้อมูล shipping กดดำเนินการต่อ กรอกข้อมูลการชำระเงิน กดสั่งซื้อสินค้า เมื่อชำระเงินสำเร็จจะ return ข้อมูลการชำระเงินกลับมา api paht -> payment 
+1. กดชำระสินค้าแสดงหน้า shipping ใส่ข้อมูล shipping กดดำเนินการต่อ กรอกข้อมูลการชำระเงิน กดสั่งซื้อสินค้า เมื่อชำระเงินสำเร็จจะ return ข้อมูลการชำระเงินกลับมา api path -> payment 
+request body `{
+    "paymentMethod" : "credit card",
+    "creditCard" : {
+        "cardNumber" : "12345",
+        "cardName" : "dev test",
+        "cardExpire" : "10/25",
+        "ccv" : "123"
+    },
+    "productOrders" : [
+        {
+            "productId" :  "3",
+            "quantity" : "2"
+        }
+    ],
+    "shippingAddress" : {
+        "email" : "test@gmail.com",
+        "firstNameLastName" : "dev dev",
+        "address" : " เลขที่ 13 ซอยอารีย์สัมพันธ์ 2 ถนนพหลโยธิน แขวงพญาไท",
+        "postCode" : "10400",
+        "district" : "พญาไท",
+        "province" : "กรุงเพทฯ",
+        "tel" : "0812345678"
+    }
+}`
 
 
 # Apis
